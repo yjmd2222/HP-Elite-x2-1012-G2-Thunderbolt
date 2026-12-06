@@ -1011,7 +1011,6 @@ DefinitionBlock ("", "SSDT", 2, "YJMD22", "_TBDSB0", 0x00000001)
             // Bit 0 remains 0 in 0x800001A2, and strict configuration expects 1.
             // Windows does not care if Bit 0 0 and accepts 0x800001A2 as to use ICM.
             // Ubuntu rejects if Bit 0 0, so use thunderbolt.start_icm=1 to start ICM.
-            // for Ubuntu's firmware-CM probe on this boot path.
             Method (ICMS, 0, Serialized)
             {
                 If (OSDW ())
