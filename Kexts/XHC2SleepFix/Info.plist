@@ -45,6 +45,6 @@
 	<key>OSBundleRequired</key>
 	<string>Root</string>
 	<key>x2g2-note</key>
-	<string>2026-11-29: codeless. AppleUSBXHCIAR personality for the X2G2 TB xHCI (8086:15DB) with kUSBSleepSupported=false, so AppleUSBXHCIPCI::maxCapabilityForDomainState re-initializes the controller on wake instead of a Controller Restore State, which fails with USBSTS.SRE because the TB controller loses power in S3 (MEMORY 8ad).</string>
+	<string>2026-11-29: codeless. AppleUSBXHCIAR personality for the X2G2 TB xHCI (8086:15DB) with kUSBSleepSupported=false, so AppleUSBXHCIPCI::maxCapabilityForDomainState re-initializes the controller on wake instead of a Controller Restore State, which fails with USBSTS.SRE because the TB controller loses power in S3.</string>
 </dict>
 </plist>

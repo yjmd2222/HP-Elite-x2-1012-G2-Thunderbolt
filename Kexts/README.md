@@ -34,20 +34,29 @@ When the controller comes back, XHC2Hold restores its saved PCI configuration
 Boot arguments: `-xhc2holdoff` (disable), `-xhc2holddbg` (debug log).
 Log: `log show --predicate 'eventMessage CONTAINS "XHC2HOLD"'`.
 
-## Build
+## Build and deploy
 
-Both builds need [MacKernelSDK](https://github.com/acidanthera/MacKernelSDK) in
-`Kexts/MacKernelSDK`. XHC2Hold also needs a DEBUG
-[Lilu](https://github.com/acidanthera/Lilu/releases) `Lilu.kext` in
-`Kexts/XHC2Hold/`:
+One Xcode project, `AlpineRidgeXHCI.xcodeproj`, builds all three kexts (target
+`All`). XHC2SleepFix has no code; its target assembles the kext from
+`XHC2SleepFix/Info.plist`. Needs full Xcode (tested target: Xcode 15.2 on
+Ventura).
+
+Fetch the two build dependencies into `Kexts/` first:
 
 ```sh
 cd Kexts
 git clone --depth 1 https://github.com/acidanthera/MacKernelSDK
-# unzip a Lilu DEBUG release and copy Lilu.kext into XHC2Hold/
-
-(cd XHC2Hold && xcodebuild -configuration Release)   # -> XHC2Hold/build/Release/XHC2Hold.kext
-(cd XHC2Rescan && ./build.sh)                         # -> XHC2Rescan/build/XHC2Rescan.kext
+# unzip a DEBUG release of Lilu (https://github.com/acidanthera/Lilu/releases)
+# and copy its Lilu.kext here: Kexts/Lilu.kext
 ```
 
-XHC2SleepFix has no code: copy `XHC2SleepFix/XHC2SleepFix.kext` as is.
+Then:
+
+```sh
+./deploy.sh              # build -> Kexts/build/Release/{XHC2Hold,XHC2Rescan,XHC2SleepFix}.kext
+./deploy.sh --deploy     # build, back up the EFI copies to ~/kext-backups/, install into
+                         # /Volumes/EFI/EFI/OC/Kexts and verify
+```
+
+Or open the project in Xcode and build the `All` scheme. Add the three kexts
+under `Kernel → Add` in `config.plist` (XHC2Hold after Lilu).

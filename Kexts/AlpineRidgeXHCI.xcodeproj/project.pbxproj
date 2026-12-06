@@ -1,0 +1,582 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		2AF544A245D3AC7FE79E5C9D /* XHC2SleepFix */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 83AF023C52D6BB639A7306E4 /* Build configuration list for PBXAggregateTarget "XHC2SleepFix" */;
+			buildPhases = (
+				43BB377E29AC6AEF4BEAF2DD /* Assemble codeless kext */,
+			);
+			dependencies = (
+			);
+			name = XHC2SleepFix;
+			productName = XHC2SleepFix;
+		};
+		FE23E7814E30F95E944B366A /* All */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 03372D0F4F17E2D9C401483F /* Build configuration list for PBXAggregateTarget "All" */;
+			buildPhases = (
+			);
+			dependencies = (
+				6C3E89D6A62C095070CE26C0 /* PBXTargetDependency */,
+				A698ADFA5810582C1BD7E400 /* PBXTargetDependency */,
+				9B891AFB96C94797883FA078 /* PBXTargetDependency */,
+			);
+			name = All;
+			productName = All;
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		33ABAAD071663CD2C4FAA8D4 /* kern_start.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 2A06CE520F0094BEB8E6B9FB /* kern_start.cpp */; };
+		77F835363D930E1C7A6BE545 /* kern_xhc2hold.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 66B8555304B259B13F1076EC /* kern_xhc2hold.cpp */; };
+		FD656E7F28B21C60E439BD06 /* plugin_start.cpp in Sources */ = {isa = PBXBuildFile; fileRef = F1AA9DC72688C24E3775EE43 /* plugin_start.cpp */; };
+		9661D0FA438DAE038E5426BE /* kern_xhc2hold.hpp in Headers */ = {isa = PBXBuildFile; fileRef = 154AC85360076F90769172AB /* kern_xhc2hold.hpp */; };
+		E37685015B998934594B8F79 /* libkmod.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DDE34B3968ADD8BDAD84DAB /* libkmod.a */; };
+		CB5B242C622470092A1319BD /* XHC2Rescan.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 96C0615A293AA5B18E697AF6 /* XHC2Rescan.cpp */; };
+		B350FB882B0B7338B7F86C06 /* kmod_info.c in Sources */ = {isa = PBXBuildFile; fileRef = AD2A502E1F451F11B031E89F /* kmod_info.c */; };
+		8D05A112C2B381C3EA966391 /* libkmod.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DDE34B3968ADD8BDAD84DAB /* libkmod.a */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CDB260600CE521C310D227A6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D3EBFAD5DCCF39AF5DA3B3A2;
+			remoteInfo = XHC2Hold;
+		};
+		39FAD635573645C7DEE15A34 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EDC486A4A27E0FA47CA79D25;
+			remoteInfo = XHC2Rescan;
+		};
+		B2CEDC553C67B7EC5BE0380D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2AF544A245D3AC7FE79E5C9D;
+			remoteInfo = XHC2SleepFix;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2A06CE520F0094BEB8E6B9FB /* kern_start.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = kern_start.cpp; sourceTree = "<group>"; };
+		66B8555304B259B13F1076EC /* kern_xhc2hold.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = kern_xhc2hold.cpp; sourceTree = "<group>"; };
+		154AC85360076F90769172AB /* kern_xhc2hold.hpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.h; path = kern_xhc2hold.hpp; sourceTree = "<group>"; };
+		7CEFAC3E7B6E0F6492B90F44 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		96C0615A293AA5B18E697AF6 /* XHC2Rescan.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = XHC2Rescan.cpp; sourceTree = "<group>"; };
+		AD2A502E1F451F11B031E89F /* kmod_info.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = kmod_info.c; sourceTree = "<group>"; };
+		927C216010888B73F2BB767A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6CD70FE997F22F4E10F7E9FB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1AA9DC72688C24E3775EE43 /* plugin_start.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = plugin_start.cpp; path = Lilu.kext/Contents/Resources/Library/plugin_start.cpp; sourceTree = SOURCE_ROOT; };
+		3DDE34B3968ADD8BDAD84DAB /* libkmod.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libkmod.a; path = MacKernelSDK/Library/x86_64/libkmod.a; sourceTree = SOURCE_ROOT; };
+		62A936245344CDDE8F99CFB9 /* XHC2Hold.kext */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XHC2Hold.kext; sourceTree = BUILT_PRODUCTS_DIR; };
+		95012CDE6479C720C5C01C57 /* XHC2Rescan.kext */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = XHC2Rescan.kext; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		166A3577256A8C311448CD2B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E37685015B998934594B8F79 /* libkmod.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		10C66B9238D17D579400600A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8D05A112C2B381C3EA966391 /* libkmod.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4A9E7ECAD1E41B9097B2C9DC /* main */ = {
+			isa = PBXGroup;
+			children = (
+				10A6973536732D38DA3FDA14 /* XHC2Hold */,
+				360403E4E06BF674C09645B4 /* XHC2Rescan */,
+				6E3C64B3983724BE16850D31 /* XHC2SleepFix */,
+				FAE252C3B530E82A4AE3D746 /* SDK */,
+				4688211A81A62493654CF8D7 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		10A6973536732D38DA3FDA14 /* XHC2Hold */ = {
+			isa = PBXGroup;
+			children = (
+				66B8555304B259B13F1076EC /* kern_xhc2hold.cpp */,
+				154AC85360076F90769172AB /* kern_xhc2hold.hpp */,
+				2A06CE520F0094BEB8E6B9FB /* kern_start.cpp */,
+				7CEFAC3E7B6E0F6492B90F44 /* Info.plist */,
+			);
+			path = XHC2Hold;
+			sourceTree = "<group>";
+		};
+		360403E4E06BF674C09645B4 /* XHC2Rescan */ = {
+			isa = PBXGroup;
+			children = (
+				96C0615A293AA5B18E697AF6 /* XHC2Rescan.cpp */,
+				AD2A502E1F451F11B031E89F /* kmod_info.c */,
+				927C216010888B73F2BB767A /* Info.plist */,
+			);
+			path = XHC2Rescan;
+			sourceTree = "<group>";
+		};
+		6E3C64B3983724BE16850D31 /* XHC2SleepFix */ = {
+			isa = PBXGroup;
+			children = (
+				6CD70FE997F22F4E10F7E9FB /* Info.plist */,
+			);
+			path = XHC2SleepFix;
+			sourceTree = "<group>";
+		};
+		FAE252C3B530E82A4AE3D746 /* SDK */ = {
+			isa = PBXGroup;
+			children = (
+				F1AA9DC72688C24E3775EE43 /* plugin_start.cpp */,
+				3DDE34B3968ADD8BDAD84DAB /* libkmod.a */,
+			);
+			name = SDK;
+			sourceTree = "<group>";
+		};
+		4688211A81A62493654CF8D7 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				62A936245344CDDE8F99CFB9 /* XHC2Hold.kext */,
+				95012CDE6479C720C5C01C57 /* XHC2Rescan.kext */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		FF6D46045C4D578D57AD40A9 /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9661D0FA438DAE038E5426BE /* kern_xhc2hold.hpp in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		D3EBFAD5DCCF39AF5DA3B3A2 /* XHC2Hold */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0DEF515E3F788A6786324DE1 /* Build configuration list for PBXNativeTarget "XHC2Hold" */;
+			buildPhases = (
+				178917B5BE773D3ED31EA51A /* Sources */,
+				166A3577256A8C311448CD2B /* Frameworks */,
+				FF6D46045C4D578D57AD40A9 /* Headers */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XHC2Hold;
+			productName = XHC2Hold;
+			productReference = 62A936245344CDDE8F99CFB9 /* XHC2Hold.kext */;
+			productType = "com.apple.product-type.kernel-extension";
+		};
+		EDC486A4A27E0FA47CA79D25 /* XHC2Rescan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5E385EB7D4B665C626CA90C0 /* Build configuration list for PBXNativeTarget "XHC2Rescan" */;
+			buildPhases = (
+				A95DA7825B7A6EB7BB3D3FC9 /* Sources */,
+				10C66B9238D17D579400600A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = XHC2Rescan;
+			productName = XHC2Rescan;
+			productReference = 95012CDE6479C720C5C01C57 /* XHC2Rescan.kext */;
+			productType = "com.apple.product-type.kernel-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1420;
+				ORGANIZATIONNAME = yjmd2222;
+			};
+			buildConfigurationList = 3C279D365CC8AEBC74749558 /* Build configuration list for PBXProject "AlpineRidgeXHCI" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 4A9E7ECAD1E41B9097B2C9DC;
+			productRefGroup = 4688211A81A62493654CF8D7 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FE23E7814E30F95E944B366A /* All */,
+				D3EBFAD5DCCF39AF5DA3B3A2 /* XHC2Hold */,
+				EDC486A4A27E0FA47CA79D25 /* XHC2Rescan */,
+				2AF544A245D3AC7FE79E5C9D /* XHC2SleepFix */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		43BB377E29AC6AEF4BEAF2DD /* Assemble codeless kext */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/XHC2SleepFix/Info.plist",
+			);
+			name = "Assemble codeless kext";
+			outputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/XHC2SleepFix.kext/Contents/Info.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nK=\"${BUILT_PRODUCTS_DIR}/XHC2SleepFix.kext\"\nrm -rf \"$K\"\nmkdir -p \"$K/Contents\"\ncp \"${PROJECT_DIR}/XHC2SleepFix/Info.plist\" \"$K/Contents/Info.plist\"\nplutil -lint \"$K/Contents/Info.plist\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		178917B5BE773D3ED31EA51A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77F835363D930E1C7A6BE545 /* kern_xhc2hold.cpp in Sources */,
+				FD656E7F28B21C60E439BD06 /* plugin_start.cpp in Sources */,
+				33ABAAD071663CD2C4FAA8D4 /* kern_start.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A95DA7825B7A6EB7BB3D3FC9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB5B242C622470092A1319BD /* XHC2Rescan.cpp in Sources */,
+				B350FB882B0B7338B7F86C06 /* kmod_info.c in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		6C3E89D6A62C095070CE26C0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D3EBFAD5DCCF39AF5DA3B3A2 /* XHC2Hold */;
+			targetProxy = CDB260600CE521C310D227A6 /* PBXContainerItemProxy */;
+		};
+		A698ADFA5810582C1BD7E400 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EDC486A4A27E0FA47CA79D25 /* XHC2Rescan */;
+			targetProxy = 39FAD635573645C7DEE15A34 /* PBXContainerItemProxy */;
+		};
+		9B891AFB96C94797883FA078 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2AF544A245D3AC7FE79E5C9D /* XHC2SleepFix */;
+			targetProxy = B2CEDC553C67B7EC5BE0380D /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C5189D7C7C2D87BAE2E2E20E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = x86_64;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CODE_SIGN_IDENTITY = "-";
+				DEAD_CODE_STRIPPING = YES;
+				GCC_C_LANGUAGE_STANDARD = c11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				KERNEL_EXTENSION_HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/MacKernelSDK/Headers";
+				KERNEL_FRAMEWORK_HEADERS = "$(PROJECT_DIR)/MacKernelSDK/Headers";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/MacKernelSDK/Library/x86_64",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				SDKROOT = macosx;
+				SYMROOT = "$(PROJECT_DIR)/build";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		99FE8702B74535B66F30F290 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = x86_64;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CODE_SIGN_IDENTITY = "-";
+				DEAD_CODE_STRIPPING = YES;
+				GCC_C_LANGUAGE_STANDARD = c11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_SYMBOLS_PRIVATE_EXTERN = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				KERNEL_EXTENSION_HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/MacKernelSDK/Headers";
+				KERNEL_FRAMEWORK_HEADERS = "$(PROJECT_DIR)/MacKernelSDK/Headers";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(PROJECT_DIR)/MacKernelSDK/Library/x86_64",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				SDKROOT = macosx;
+				SYMROOT = "$(PROJECT_DIR)/build";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_OPTIMIZATION_LEVEL = 3;
+			};
+			name = Release;
+		};
+		4225A35F7D0CF9DB0CD47EB5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = "$(MODULE_VERSION)";
+				DEPLOYMENT_POSTPROCESSING = YES;
+				GCC_ENABLE_FLOATING_POINT_LIBRARY_CALLS = NO;
+				GCC_ENABLE_KERNEL_DEVELOPMENT = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"MODULE_VERSION=$(MODULE_VERSION)",
+					"PRODUCT_NAME=$(PRODUCT_NAME)",
+				);
+				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/Lilu.kext/Contents/Resources";
+				INFOPLIST_FILE = XHC2Hold/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MODULE_NAME = org.yjmd2222.XHC2Hold;
+				MODULE_START = "$(PRODUCT_NAME)_kern_start";
+				MODULE_STOP = "$(PRODUCT_NAME)_kern_stop";
+				MODULE_VERSION = 0.2.19;
+				OTHER_CFLAGS = (
+					"-mmmx",
+					"-msse",
+					"-msse2",
+					"-msse3",
+					"-mfpmath=sse",
+					"-mssse3",
+					"-ftree-vectorize",
+					"-fno-non-call-exceptions",
+					"-fno-builtin",
+					"-fno-asynchronous-unwind-tables",
+					"-Wno-unknown-warning-option",
+					"-Wno-ossharedptr-misuse",
+					"-Wno-vla",
+				);
+				OTHER_LDFLAGS = "-static";
+				PRODUCT_BUNDLE_IDENTIFIER = org.yjmd2222.XHC2Hold;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = kext;
+			};
+			name = Debug;
+		};
+		24EECF823166E3B143F2CE16 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = "$(MODULE_VERSION)";
+				DEPLOYMENT_POSTPROCESSING = YES;
+				GCC_ENABLE_FLOATING_POINT_LIBRARY_CALLS = NO;
+				GCC_ENABLE_KERNEL_DEVELOPMENT = NO;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"MODULE_VERSION=$(MODULE_VERSION)",
+					"PRODUCT_NAME=$(PRODUCT_NAME)",
+				);
+				HEADER_SEARCH_PATHS = "$(PROJECT_DIR)/Lilu.kext/Contents/Resources";
+				INFOPLIST_FILE = XHC2Hold/Info.plist;
+				LLVM_LTO = YES;
+				STRIP_STYLE = "non-global";
+				MACOSX_DEPLOYMENT_TARGET = "$(RECOMMENDED_MACOSX_DEPLOYMENT_TARGET)";
+				MODULE_NAME = org.yjmd2222.XHC2Hold;
+				MODULE_START = "$(PRODUCT_NAME)_kern_start";
+				MODULE_STOP = "$(PRODUCT_NAME)_kern_stop";
+				MODULE_VERSION = 0.2.19;
+				OTHER_CFLAGS = (
+					"-mmmx",
+					"-msse",
+					"-msse2",
+					"-msse3",
+					"-mfpmath=sse",
+					"-mssse3",
+					"-ftree-vectorize",
+					"-fno-non-call-exceptions",
+					"-fno-builtin",
+					"-fno-asynchronous-unwind-tables",
+					"-Wno-unknown-warning-option",
+					"-Wno-ossharedptr-misuse",
+					"-Wno-vla",
+				);
+				OTHER_LDFLAGS = "-static";
+				PRODUCT_BUNDLE_IDENTIFIER = org.yjmd2222.XHC2Hold;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = kext;
+			};
+			name = Release;
+		};
+		273E20D6DDCD135417640545 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1.17.0;
+				DEAD_CODE_STRIPPING = NO;
+				DEPLOYMENT_POSTPROCESSING = NO;
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GENERATE_KERNEL_MODULE_INFO_FILE = NO;
+				INFOPLIST_FILE = XHC2Rescan/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MODULE_NAME = org.yjmd2222.XHC2Rescan;
+				MODULE_VERSION = 1.17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.yjmd2222.XHC2Rescan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = kext;
+			};
+			name = Debug;
+		};
+		F83E014A6E6B7B20DD59D3CA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CURRENT_PROJECT_VERSION = 1.17.0;
+				DEAD_CODE_STRIPPING = NO;
+				DEPLOYMENT_POSTPROCESSING = NO;
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GENERATE_KERNEL_MODULE_INFO_FILE = NO;
+				INFOPLIST_FILE = XHC2Rescan/Info.plist;
+				MACOSX_DEPLOYMENT_TARGET = 10.14;
+				MODULE_NAME = org.yjmd2222.XHC2Rescan;
+				MODULE_VERSION = 1.17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.yjmd2222.XHC2Rescan;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = kext;
+			};
+			name = Release;
+		};
+		89C75DCB5E914A9D74159E0F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		9836F5F2F79BFA2620499F58 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		1095842BB2C1B3E0B1C9254B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		CACDC4FB159F7E0C77F0655A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3C279D365CC8AEBC74749558 /* Build configuration list for PBXProject "AlpineRidgeXHCI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5189D7C7C2D87BAE2E2E20E /* Debug */,
+				99FE8702B74535B66F30F290 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		0DEF515E3F788A6786324DE1 /* Build configuration list for PBXNativeTarget "XHC2Hold" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4225A35F7D0CF9DB0CD47EB5 /* Debug */,
+				24EECF823166E3B143F2CE16 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5E385EB7D4B665C626CA90C0 /* Build configuration list for PBXNativeTarget "XHC2Rescan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				273E20D6DDCD135417640545 /* Debug */,
+				F83E014A6E6B7B20DD59D3CA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		83AF023C52D6BB639A7306E4 /* Build configuration list for PBXAggregateTarget "XHC2SleepFix" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				89C75DCB5E914A9D74159E0F /* Debug */,
+				9836F5F2F79BFA2620499F58 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03372D0F4F17E2D9C401483F /* Build configuration list for PBXAggregateTarget "All" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1095842BB2C1B3E0B1C9254B /* Debug */,
+				CACDC4FB159F7E0C77F0655A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}

@@ -1,8 +1,9 @@
 # Build dependencies fetched by the user (see Kexts/README.md)
 /Kexts/MacKernelSDK/
-/Kexts/XHC2Hold/Lilu.kext/
+/Kexts/Lilu.kext/
 # Build output
 build/
 DerivedData/
 xcuserdata/
+*.xcworkspace/
 .DS_Store
