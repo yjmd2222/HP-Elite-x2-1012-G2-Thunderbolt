@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>English</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.yjmd2222.XHC2SleepFix</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>XHC2SleepFix</string>
+	<key>CFBundlePackageType</key>
+	<string>KEXT</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleVersion</key>
+	<string>1.0.0</string>
+	<key>IOKitPersonalities</key>
+	<dict>
+		<key>AppleUSBXHCIAR-X2G2-NoSleepRestore</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.usb.AppleUSBXHCIPCI</string>
+			<key>IOClass</key>
+			<string>AppleUSBXHCIAR</string>
+			<key>IOPCIPrimaryMatch</key>
+			<string>0x15db8086</string>
+			<key>IOPCITunnelCompatible</key>
+			<true/>
+			<key>IOPCIUseDeviceMapper</key>
+			<true/>
+			<key>IOProbeScore</key>
+			<integer>5001</integer>
+			<key>IOProviderClass</key>
+			<string>IOPCIDevice</string>
+			<key>UsbHostControllerInterruptRMBS</key>
+			<integer>40000</integer>
+			<key>kUSBSleepSupported</key>
+			<false/>
+		</dict>
+	</dict>
+	<key>OSBundleRequired</key>
+	<string>Root</string>
+	<key>x2g2-note</key>
+	<string>2026-11-29: codeless. AppleUSBXHCIAR personality for the X2G2 TB xHCI (8086:15DB) with kUSBSleepSupported=false, so AppleUSBXHCIPCI::maxCapabilityForDomainState re-initializes the controller on wake instead of a Controller Restore State, which fails with USBSTS.SRE because the TB controller loses power in S3 (MEMORY 8ad).</string>
+</dict>
+</plist>
