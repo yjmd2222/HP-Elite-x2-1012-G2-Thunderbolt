@@ -8,7 +8,12 @@ USB-C hotplug and sleep.
 Tested hardware: P87 BIOS 01.51, board ID `82CA`, one Thunderbolt 3 USB-C
 port, Intel JHL6340 Alpine Ridge (`8086:15DA`), TI TPS65982 PD controller, HP
 rev46 (`2.5.5.1`) NVM on a separate W25Q80DVIG SPI chip. Tested OSes: macOS
-Ventura 13.7.8 and Tahoe 26.7.3, Windows 10, Ubuntu.
+Ventura 13.7.8 and Tahoe 26.7.3, Windows 11, Ubuntu.
+
+## Who might benefit from this guide
+
+- Thunderbolt-side USB-C is not recognized in macOS when unattached at boot or hotplugged after wake.
+- Thunderbolt power and enumeration mode is not configurable in BIOS. macOS freezes on wake with Fast Boot off and does not freeze with Fast Boot on.
 
 ## Contents
 
@@ -43,10 +48,9 @@ Linux driver starts it for Linux.
 - Enable **Fast Boot**. It is required for macOS sleep and wake with a hub
   attached at boot (see [Fast Boot](#fast-boot)).
 
-## 2. Flash the NVM to Apple mode (macOS only)
+## 2. Flash the NVM to Apple mode
 
-Flash from macOS with `tbpatch`. Never flash from Linux. Ordinary BIOS
-updates do not touch the Thunderbolt SPI chip.
+Flash from macOS with `tbpatch`. Flash from other OS is outside the scope of this guide.
 
 ### The controller must be powered for the flash interface
 
@@ -95,8 +99,7 @@ and compare, then **shut down** (not a warm reboot) so the controller fully
 power-cycles.
 
 If a bad flash leaves the controller without the IECS interface, recover with
-an external SPI programmer and the full-chip backup. Never blank-erase the
-W25Q80DVIG, and never write a single bank as a full-chip image.
+an external SPI programmer and the full-chip backup.
 
 ## 3. OpenCore ACPI
 
@@ -160,6 +163,8 @@ acpi_osi=Linux-HP-X2G2 thunderbolt.start_icm=1
   `autoopts+=` adds to the options from `/etc/default/grub`. Passing each
   argument twice is harmless.
 
+Strictly, only `thunderbolt.start_icm=1` is needed for functionality. Linux reports `_OSI ("Windows 2015")` as true, so the ICM starts and fails, then is reset and restarted by `thunderbolt.start_icm=1`. `acpi_osi` avoids that cycle. See [Why ICMD and ICMS](#why-icmd-and-icms).
+
 ## Why ICMD and ICMS
 
 **ICMD (macOS).** Apple's driver must own the fabric, so the ICM must be off.
@@ -197,17 +202,16 @@ Alpine Ridge's XHC2. External Thunderbolt PCIe devices use DSB1.
 ## DROM for macOS
 
 The 107-byte HP DROM sits at offset `0x210` of the active rev46 bank (`0x4210`
-in the full SPI image when that bank starts at `0x4000`). HP's SoftPaq, the
-stock chip dump and the Apple-mode image carry the same bytes. macOS reads an
+in the full SPI image when that bank starts at `0x4000`). macOS reads an
 edited copy from the `ThunderboltDROM` property in `NHI0._DSM`. The NVM keeps
-HP's original.
+HP's original. (Flashing to the chip was not tested.)
 
-In an adapter entry, bit 7 marks an adapter, bit 6 disables it, and bits 5–0
+Reasons for edits: in an adapter entry, bit 7 marks an adapter, bit 6 disables it, and bits 5–0
 give its number.
 
 | DROM offset | HP → macOS | Reason |
 | --- | --- | --- |
-| `0x2B` | `C5` → `85` | Enables adapter 5, for Thunderbolt networking. A Ventura-to-Mac-mini ping worked once. It was unreliable across reboots. |
+| `0x2B` | `C5` → `85` | Enables adapter 5, for Thunderbolt networking. |
 | `0x38` | `87` → `C7` | Disables adapter 7, which points to a second-port bridge (`DSB4`, PCI `04.0`) this one-port HP lacks. Ventura waited for it. With it disabled, Ventura uses adapter 6 for the PCIe tunnel. |
 | `0x09`–`0x0C` | `96 83 E1 68` → `95 16 A7 71` | CRC32C `0x68E18396` → `0x71A71695`. |
 
@@ -245,7 +249,7 @@ way. The exact firmware step responsible is still unidentified.
 | --- | --- |
 | Ventura 13.7.8 | Full fabric and `AppleHPMIECS` on cold and warm boots. USB-C hub hotplug after an empty boot and recovery across sleep/wake with XHC2Hold 2.0.17 and XHC2Rescan 1.17.0. ASM2464 NVMe over Thunderbolt PCIe. |
 | Tahoe 26.7.3 (25G342) | XHC2Hold 0.2.19 and XHC2Rescan 1.17.0. Hub-attached RTC wake, unplug and replug after wake, hotplug after an empty boot. Sleep starting with an empty port is still open. |
-| Windows 10 | ACPI `ICMS` accepted (nhi event 9001). NVMe over Thunderbolt on cold boot, warm boot and hotplug. |
+| Windows 11 | ACPI `ICMS` accepted (nhi event 9001). NVMe over Thunderbolt on cold boot, warm boot and hotplug. |
 | Ubuntu | With `acpi_osi=Linux-HP-X2G2 thunderbolt.start_icm=1`: firmware connection manager, Thunderbolt domain up, networking up (2026-12-06). ASM2464 NVMe over PCIe on the earlier ACPI-start setup. |
 
 ## Credits
