@@ -10,8 +10,8 @@
  * tunnel topology and do not imply attached hardware.
  *
  * yjmd2222 & AI ported this Thunderbolt ACPI set to the HP Elite x2 1012 G2
- * and enabled USB-C hot-plug through XHC2. XHC2SleepFix.kext handles
- * the separate USB controller reinitialization on wake.
+ * and enabled USB-C hot-plug through XHC2. The XHC2SleepFix, XHC2Rescan and
+ * XHC2Hold kexts handle the separate USB controller across wake and hot-plug.
  *
  * ---- original header (kept for credits) ----
  * Partition and continuation of Thunderbolt 3 patch.
