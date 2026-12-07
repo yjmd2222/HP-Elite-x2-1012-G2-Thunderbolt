@@ -117,6 +117,8 @@ the same methods, and leave `TbtForcePower.efi` off.
 | [SSDT-TBX2-DSB2](ACPI/SSDT-TBX2-DSB2.dsl) | Internal bridge to Alpine Ridge's USB controller. |
 | [SSDT-TBX2-XHC2](ACPI/SSDT-TBX2-XHC2.dsl) | macOS XHC2 with one USB 2 port (`HS01`) and one SuperSpeed port (`SS01`) for the single receptacle. |
 
+These SSDTs target a single-port configuration. For a different port number, configure `DSB4`. No consumer-grade Thunderbolt card with more than two ports is known.
+
 ### ACPI patches for P87 01.51
 
 Under `ACPI → Patch`, `TableSignature` `DSDT` (`44534454`), `Count=1`,
